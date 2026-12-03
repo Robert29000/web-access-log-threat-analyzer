@@ -61,12 +61,12 @@ class LogParser:
             except ValueError:
                 return None
 
-        def get_logs(self):
-            return self.logs
+    def get_logs(self):
+        return self.logs
 
-        def get_invalid_lines(self):
-            return self.invalid_lines
+    def get_invalid_lines(self):
+        return self.invalid_lines
 
-        def clear_data(self):
-            self.logs = []
-            self.invalid_lines = []
+    def clear_data(self):
+        self.logs = []
+        self.invalid_lines = []
