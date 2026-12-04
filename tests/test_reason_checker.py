@@ -1,14 +1,18 @@
 """Tests for reason_checker.py.
 
-Run:  python3 test_reason_checker.py
+Run from the project root:  python3 -m tests.test_reason_checker
 The last test also uses the sample logs in test_data/ when they are there.
 """
 
-import os
 from datetime import datetime, timedelta
+from pathlib import Path
 
 from models import Log, HTTPMethod
 from reason_checker import get_reasons, is_sensitive, path_parts
+
+# test_data/ is in the project root, one level above this tests/ folder.
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+SAMPLE_LOG = PROJECT_ROOT / "test_data" / "access_sample.log"
 
 
 def make_log(path, status, method="GET", ip="203.0.113.7", minute=0):
@@ -71,13 +75,12 @@ def test_empty_group():
 
 def test_sample_logs():
     """Every failed request of the known attacker IPs gets sensible reasons."""
-    sample = "test_data/access_sample.log"
-    if not os.path.exists(sample):
+    if not SAMPLE_LOG.is_file():
         print("  (skipped: no test_data/access_sample.log)")
         return
     from log_parser import LogParser
     parser = LogParser()
-    parser.parse_logs(sample)
+    parser.parse_logs(SAMPLE_LOG)
     logs = parser.get_logs()
 
     brute = [l for l in logs if l.ip == "192.0.2.10" and l.status >= 400]
