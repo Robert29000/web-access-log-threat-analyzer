@@ -1,5 +1,3 @@
-"""Detect bursts of failed requests and explain them with the reason checker."""
-
 from bisect import bisect_left, bisect_right
 from collections import defaultdict, deque
 from dataclasses import dataclass
@@ -14,8 +12,6 @@ FAILURE_THRESHOLD = 10
 
 @dataclass
 class Incident:
-    """A group of flagged requests from the same IP."""
-
     ip: str
     start_time: datetime
     end_time: datetime
@@ -24,14 +20,8 @@ class Incident:
 
 
 def detect(logs: list[Log], window: int = 10) -> list[Incident]:
-    """Find bursts of 10+ failures per IP within ``window`` minutes.
+    # find 10+ failures per IP within {window} minutes.
 
-    Both window boundaries count. Merge overlapping qualifying ranges and
-    include same-IP requests inside each range as context.
-
-    Input can be unsorted and is not modified. Timestamps must be all
-    timezone-aware or all naive. The window must be a positive integer.
-    """
     if isinstance(window, bool) or not isinstance(window, int) or window <= 0:
         raise ValueError("window must be a positive integer number of minutes")
 
