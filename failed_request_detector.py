@@ -6,7 +6,7 @@ from datetime import datetime, timedelta
 from models import Log
 from reason_checker import get_reasons, is_failed
 
-
+# 10 default..
 FAILURE_THRESHOLD = 10
 
 
