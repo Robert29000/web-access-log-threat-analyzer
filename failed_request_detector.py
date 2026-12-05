@@ -1,22 +1,12 @@
 from bisect import bisect_left, bisect_right
 from collections import defaultdict, deque
-from dataclasses import dataclass
 from datetime import datetime, timedelta
 
-from models import Log
+from models import Incident, Log
 from reason_checker import get_reasons, is_failed
 
 # 10 default..
 FAILURE_THRESHOLD = 10
-
-
-@dataclass
-class Incident:
-    ip: str
-    start_time: datetime
-    end_time: datetime
-    requests: list[Log]
-    reasons: list[str]
 
 
 def detect(logs: list[Log], window: int = 10) -> list[Incident]:
