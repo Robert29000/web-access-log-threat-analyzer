@@ -4,8 +4,8 @@ import unittest
 from dataclasses import replace
 from datetime import datetime, timedelta, timezone
 
-from failed_request_detector import detect
-from models import HTTPMethod, Incident, Log
+from failed_request_detector import Incident, detect
+from models import HTTPMethod, Log
 
 
 BASE_TIME = datetime(2026, 11, 2, 10, 0, tzinfo=timezone.utc)
