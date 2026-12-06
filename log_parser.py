@@ -42,12 +42,14 @@ class LogParser:
                     self.invalid_lines.append(line)
 
     def parse_log(self, log_line):
-        match = LOG_PATTERN.fullmatch(log_line.strip())
+        raw_line = log_line.strip()
+        match = LOG_PATTERN.fullmatch(raw_line)
         if not match:
             return None
         else:
             try:
                 return Log(
+                    raw_line=raw_line,
                     ip=match["ip"],
                     timestamp=parse_timestamp(match["timestamp"]),
                     method=HTTPMethod(match["method"]),

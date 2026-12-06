@@ -12,6 +12,7 @@ class HTTPMethod(Enum):
 
 @dataclass
 class Log:
+    raw_line: str
     ip: str
     timestamp: datetime
     method: HTTPMethod
