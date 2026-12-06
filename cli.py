@@ -13,17 +13,19 @@ def create_parser():
         help="Path to the access log file."
     )
 
-    parser.add_argument(
+    filters = parser.add_mutually_exclusive_group()
+
+    filters.add_argument(
         "--ip",
         help="Filter results by source IP address."
     )
 
-    parser.add_argument(
+    filters.add_argument(
         "--path",
         help="Filter results by requested URL path."
     )
 
-    parser.add_argument(
+    filters.add_argument(
         "--status",
         type=int,
         help="Filter results by HTTP status code."
