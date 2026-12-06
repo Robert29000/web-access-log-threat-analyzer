@@ -17,6 +17,7 @@ SAMPLE_LOG = PROJECT_ROOT / "test_data" / "access_sample.log"
 
 def make_log(path, status, method="GET", ip="203.0.113.7", minute=0):
     return Log(
+        raw_line="",
         ip=ip,
         timestamp=datetime(2026, 11, 2, 10, 0) + timedelta(minutes=minute),
         method=HTTPMethod(method),
