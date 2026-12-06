@@ -58,11 +58,6 @@ BRUTE_FORCE_MIN_FAILS = 5    # failed requests to login pages
 SCANNING_MIN_PATHS = 5       # different paths that failed
 
 
-def is_failed(log: Log) -> bool:
-    """A request failed when the server answered 4xx or 5xx."""
-    return 400 <= log.status <= 599
-
-
 def path_parts(path: str) -> list[str]:
     """'/WP-Admin/index.php?x=1' -> ['wp-admin', 'index.php']"""
     clean = path.split("?", 1)[0].split("#", 1)[0].lower()
@@ -107,7 +102,7 @@ def get_reasons(requests: list[Log]) -> list[str]:
          "path scanning: 17 different paths failed",
          "sensitive paths: /.env, /wp-admin/"]
     """
-    failed = [log for log in requests if is_failed(log)]
+    failed = [log for log in requests if log.is_failed()]
     reasons = []
 
     if failed:

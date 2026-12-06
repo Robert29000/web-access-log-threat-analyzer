@@ -22,6 +22,10 @@ class Log:
     user_agent: str
     request_time: float = 0.0
 
+    def is_failed(self) -> bool:
+        """A request failed when the server answered 4xx or 5xx."""
+        return 400 <= self.status <= 599
+
 @dataclass
 class Incident:
     ip: str

@@ -3,7 +3,7 @@ from collections import defaultdict, deque
 from datetime import datetime, timedelta
 
 from models import Incident, Log
-from reason_checker import get_reasons, is_failed
+from reason_checker import get_reasons
 
 # 10 default..
 FAILURE_THRESHOLD = 10
@@ -27,7 +27,7 @@ def detect(logs: list[Log], window: int = 10) -> list[Incident]:
         ranges: list[tuple[datetime, datetime]] = []
 
         for request in requests:
-            if not is_failed(request):
+            if not request.is_failed():
                 continue
 
             # Only failures still inside this IP's sliding window count.
